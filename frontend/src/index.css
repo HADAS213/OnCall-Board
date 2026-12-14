@@ -1,0 +1,222 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --danger: #dc2626;
+  --success-bg: #ecfdf3;
+  --success-border: #a7e3bf;
+  --success-text: #15803d;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1 { font-size: 24px; margin: 0; }
+h2 { font-size: 16px; margin: 0; }
+
+.container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+
+header, .toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header { margin-bottom: 20px; }
+.toolbar { margin: 28px 0 12px; }
+
+/* Buttons */
+button {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+button:hover:not(:disabled) { background: #f3f4f6; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+button.primary:hover:not(:disabled) { background: var(--primary-hover); }
+button.danger { color: var(--danger); border-color: #fecaca; }
+button.danger:hover:not(:disabled) { background: #fef2f2; }
+
+/* Inputs */
+input, select {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+input:focus, select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.selected-member {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f9fafb;
+  font-size: 14px;
+}
+.selected-member div { margin-top: 4px; color: var(--muted); font-size: 13px; }
+
+/* On call now */
+.today {
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  border-left: 5px solid var(--success-text);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+.today h2 {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--success-text);
+  margin-bottom: 10px;
+}
+.today-person { padding: 6px 0; font-size: 14px; color: var(--muted); }
+.today-person strong { font-size: 16px; color: var(--text); }
+.today-person + .today-person {
+  border-top: 1px solid rgba(21, 128, 61, 0.3);
+  margin-top: 10px;
+  padding-top: 12px;
+}
+
+/* Table: the wrapper scrolls sideways on small screens instead of cutting content */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #f9fafb;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  padding: 12px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafafa; }
+tr.on-call, tr.on-call:hover { background: var(--success-bg); }
+.nowrap { white-space: nowrap; }
+
+/* Edit and Delete stay on one line */
+.row-actions { white-space: nowrap; }
+.row-actions button { padding: 4px 10px; font-size: 13px; }
+.row-actions button + button { margin-left: 6px; }
+
+.badge {
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--success-text);
+  color: #fff;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Messages */
+.error { color: var(--danger); font-size: 14px; }
+
+/* Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal {
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+.modal h2 { font-size: 18px; }
+.modal label { display: grid; gap: 4px; font-size: 13px; font-weight: 500; color: var(--muted); }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+/* Password field with eye button */
+.password-field { position: relative; display: grid; }
+.password-field input { padding-right: 44px; }
+.password-field input::-ms-reveal,
+.password-field input::-ms-clear {
+  display: none;
+}
+.eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+}
+.eye-btn:hover:not(:disabled) { background: transparent; color: #1f2937; }
+/* Icon-only buttons in the table */
+.row-actions .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}

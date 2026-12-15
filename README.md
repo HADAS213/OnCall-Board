@@ -13,8 +13,8 @@ A small full-stack web app that manages team on-call shifts. It shows who is on 
 Requirements: [Docker](https://www.docker.com/products/docker-desktop/) with Docker Compose. Nothing else needs to be installed.
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/HADAS213/OnCall-Board.git
+cd OnCall-Board
 docker compose up --build
 ```
 
